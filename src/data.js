@@ -11,7 +11,7 @@ export const lifts = [
   L('small','Small Space Home Lifts','For homes where space is limited.',['Narrow shaft options','Retrofit assessment']),
 ]
 export const company = {
-  name: 'Skylight Lifts', phone: '9000285597', gstin: '36ACAPI6198M1Z4',
+  name: 'Star Enterprises', phone: '9000285597', gstin: '36ACAPI6198M1Z4',
   address: 'Plot No. 77, SVCIE Phase II, Balanagar, Medchal-Malkajgiri, Telangana – 500037',
 }
 const n = '919000285597'
