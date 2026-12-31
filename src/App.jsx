@@ -12,7 +12,7 @@ function Nav() {
   const [open, set] = useState(false)
   return <header className="sticky top-0 z-20 bg-ink text-white">
     <div className={`${wrap} flex h-16 items-center justify-between`}>
-      <a href="#top" className="flex items-center gap-2 font-display text-xl text-gold"><img src="/logo.png" alt="" className="h-12 w-auto"/>{company.name}</a>
+      <a href="#top" className="flex items-center gap-2 text-2xl"><img src="/logo.png" alt="" className="h-12 w-auto"/><span className="brand">{company.name}</span></a>
       <button className="md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => set(!open)}>{open ? <X/> : <Menu/>}</button>
       <nav className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-16 flex-col gap-4 bg-ink p-5 md:static md:flex md:flex-row md:p-0`}>
         {links.map(([h,t]) => <a key={h} href={h} onClick={() => set(false)}>{t}</a>)}
@@ -79,7 +79,7 @@ export default function App() {
       <a className={gold} href={waLink()} target="_blank" rel="noreferrer">Message us</a>
     </div></section></main>
     <footer id="contact" className="border-t border-gold bg-ink py-10 text-sm text-neutral-400"><div className={wrap}>
-      <img src="/logo.png" alt="" className="mb-3 h-20 w-auto"/><p className="font-display text-xl text-gold">{company.name}</p>
+      <img src="/logo.png" alt="" className="mb-3 h-20 w-auto"/><p className="brand text-2xl">{company.name}</p>
       <p className="mt-2">{company.address}</p><p>GSTIN: {company.gstin}</p>
     </div></footer>
     <a href={waLink()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-30 rounded-full bg-green-600 p-4 text-white shadow-lg"><MessageCircle/></a>

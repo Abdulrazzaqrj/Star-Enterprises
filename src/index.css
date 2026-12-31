@@ -7,3 +7,4 @@ body{@apply font-body text-neutral-900 bg-white}
 h1,h2,h3{@apply font-display}
 :focus-visible{outline:2px solid #C9A24B;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.brand{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:linear-gradient(180deg,#FBE7A1,#D4A843 50%,#9C7424);-webkit-background-clip:text;background-clip:text;color:transparent}
