@@ -8,3 +8,6 @@ h1,h2,h3{@apply font-display}
 :focus-visible{outline:2px solid #C9A24B;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .brand{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:linear-gradient(180deg,#FBE7A1,#D4A843 50%,#9C7424);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (min-width:1024px){.hero-photo{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);background:#C9A24B;padding-right:6px}.hero-photo img{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}}
+.hero-photo{height:22rem}
+@media (min-width:1024px){.hero-photo{height:100%;min-height:40rem;position:relative}.hero-photo img{position:absolute;inset:0;width:calc(100% - 6px)}}

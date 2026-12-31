@@ -16,24 +16,34 @@ function Nav() {
       <button className="md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => set(!open)}>{open ? <X/> : <Menu/>}</button>
       <nav className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-16 flex-col gap-4 bg-ink p-5 md:static md:flex md:flex-row md:p-0`}>
         {links.map(([h,t]) => <a key={h} href={h} onClick={() => set(false)}>{t}</a>)}
+        <a href={`tel:+91${company.phone}`} className="text-gold">{company.phone}</a>
       </nav>
     </div>
   </header>
 }
 
-// Hero signature: two lift doors slide open over the photo.
+const services = ['Design','Manufacture','Install','Maintain']
+const doors = [['door-auto','Auto Door'],['door-swing','Swing Door'],['door-slide','Slide Doors']]
+
+// Hero laid out like the business card; two lift doors slide open over it.
 function Hero() {
   const door = side => <motion.div aria-hidden initial={{ x: 0 }} animate={{ x: side==='left' ? '-100%' : '100%' }}
     transition={{ duration: 1.6, delay: .3, ease: 'easeInOut' }}
-    className={`absolute inset-y-0 ${side === 'left' ? 'left-0' : 'right-0'} w-1/2 border-x border-gold bg-ink`} />
-  return <section id="top" className="relative overflow-hidden bg-ink text-white">
-    <div className="absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: 'url(/images/hero.jpg)' }} />
-    <div className={`${wrap} relative py-24 md:py-40`}>
-      <h1 className="max-w-3xl text-4xl leading-tight md:text-6xl">Elevating Your Home. Enhancing Your Lifestyle.</h1>
-      <p className="mt-5 max-w-xl text-neutral-300">Premium Home Lifts and Building Elevators Designed for Comfort, Safety and Style.</p>
-      <div className="mt-8 flex flex-wrap gap-3">
+    className={`absolute inset-y-0 ${side === 'left' ? 'left-0' : 'right-0'} z-10 w-1/2 border-x border-gold bg-ink`} />
+  return <section id="top" className="relative overflow-hidden bg-ink text-white lg:grid lg:grid-cols-[2fr_3fr]">
+    <div className="hero-photo"><img src="/images/hero.jpg" alt="Lift with open doors and a steel cabin" className="h-full w-full object-cover" /></div>
+    <div className="flex flex-col items-center justify-center px-5 py-12 text-center">
+      <img src="/logo.png" alt="" className="h-24 w-auto"/>
+      <h1 className="brand mt-2 text-5xl md:text-7xl">{company.name}</h1>
+      <p className="mt-2 font-display text-2xl italic md:text-3xl">Elevating Your World</p>
+      <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm uppercase tracking-widest text-gold">{services.map(t => <li key={t}>{t}</li>)}</ul>
+      <p className="mt-8 rounded-full bg-gold px-8 py-2 font-semibold text-ink">All Types of Lifts</p>
+      <ul className="mt-5 grid w-full max-w-lg grid-cols-3 gap-4">{doors.map(([f,t]) => <li key={f}>
+        <img src={`/images/${f}.jpg`} alt="" className="aspect-[4/3] w-full rounded-lg border-2 border-gold object-cover"/>
+        <p className="mt-2 text-sm font-semibold text-gold">{t}</p></li>)}</ul>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
         <a className={gold} href="#enquiry">Get Free Quotation</a>
-        <a className={line} href="#lifts">Explore Our Lifts</a>
+        <a className={line} href={`tel:+91${company.phone}`}>Call {company.phone}</a>
         <a className={line} href={waLink()} target="_blank" rel="noreferrer">Contact on WhatsApp</a>
       </div>
     </div>
@@ -80,7 +90,7 @@ export default function App() {
     </div></section></main>
     <footer id="contact" className="border-t border-gold bg-ink py-10 text-sm text-neutral-400"><div className={wrap}>
       <img src="/logo.png" alt="" className="mb-3 h-20 w-auto"/><p className="brand text-2xl">{company.name}</p>
-      <p className="mt-2">{company.address}</p><p>GSTIN: {company.gstin}</p>
+      <p className="mt-2">{company.address}</p><p>Phone: <a href={`tel:+91${company.phone}`} className="text-gold">{company.phone}</a></p><p>GSTIN: {company.gstin}</p>
     </div></footer>
     <a href={waLink()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-30 rounded-full bg-green-600 p-4 text-white shadow-lg"><MessageCircle/></a>
   </MotionConfig>
