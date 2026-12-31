@@ -11,9 +11,9 @@ export const lifts = [
   L('small','Small Space Home Lifts','For homes where space is limited.',['Narrow shaft options','Retrofit assessment']),
 ]
 export const company = {
-  name: 'Skylight Lifts', phone: '6300534819', gstin: '36ACAPI6198M1Z4',
+  name: 'Skylight Lifts', phone: '9000285597', gstin: '36ACAPI6198M1Z4',
   address: 'Plot No. 77, SVCIE Phase II, Balanagar, Medchal-Malkajgiri, Telangana – 500037',
 }
-const n = '916300534819'
+const n = '919000285597'
 export const waLink = (msg='Hello Skylight Lifts, I would like a lift quotation.') =>
   `https://wa.me/${/^\d+$/.test(n||'') ? n : ''}?text=${encodeURIComponent(msg)}`
